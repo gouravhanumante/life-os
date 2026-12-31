@@ -19,5 +19,26 @@ services:
       timeout: 3s
       retries: 15
 
+  # Only started by `docker compose --profile app up`.
+  api:
+    build: .
+    profiles: [app]
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://fitness:fitness@db:5432/fitness
+      # All interfaces inside the container; the port below stays on this machine.
+      HOST: 0.0.0.0
+      PORT: "3400"
+    ports:
+      - "127.0.0.1:3400:3400"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3400/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
 volumes:
   db-data:
