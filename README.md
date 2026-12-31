@@ -33,6 +33,8 @@ Each test file creates its own temporary database and removes it afterwards.
 | Method and path | Purpose |
 | --- | --- |
 | `GET /health` | Whether the API and its database are up |
+| `GET /exercises` | Every exercise, how many sets it has and when it was last done |
+| `PATCH /exercises/:id` | Rename an exercise in all workouts |
 | `POST /workouts` | Log a workout |
 | `GET /workouts?from=&to=` | The latest 100 workouts, optionally in a date range |
 | `GET /workouts/:id` | One workout |
