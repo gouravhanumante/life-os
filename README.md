@@ -37,6 +37,8 @@ Each test file creates its own temporary database and removes it afterwards.
 | `GET /workouts?from=&to=` | The latest 100 workouts, optionally in a date range |
 | `GET /workouts/:id` | One workout |
 | `DELETE /workouts/:id` | Delete a workout |
+| `GET /progress/personal-bests` | The heaviest set of each exercise |
+| `GET /progress/weekly?from=&to=` | Workouts, sets and volume (reps × weight) per week |
 
 Dates are `YYYY-MM-DD` and weights are in kilograms. Use a weight of 0 for bodyweight sets. Exercises are created the first time you use them.
 
