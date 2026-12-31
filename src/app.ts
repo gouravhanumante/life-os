@@ -3,6 +3,7 @@ import Fastify, { type FastifyInstance } from "fastify";
 import type { Db } from "./db.js";
 import { progressRoutes } from "./routes/progress.js";
 import { bodyWeightRoutes } from "./routes/body-weight.js";
+import { exportRoutes } from "./routes/export.js";
 import { workoutRoutes } from "./routes/workouts.js";
 
 export function buildApp(db: Db, options: { logger?: boolean } = {}): FastifyInstance {
@@ -25,6 +26,7 @@ export function buildApp(db: Db, options: { logger?: boolean } = {}): FastifyIns
   workoutRoutes(app, db);
   progressRoutes(app, db);
   bodyWeightRoutes(app, db);
+  exportRoutes(app, db);
 
   return app;
 }

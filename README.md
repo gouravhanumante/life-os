@@ -43,6 +43,7 @@ Each test file creates its own temporary database and removes it afterwards.
 | `DELETE /body-weight/:date` | Delete a day's body weight |
 | `PUT /body-weight/goal` | Set the target weight and date |
 | `GET /body-weight` | The goal, the change still needed and the latest measurements |
+| `GET /export/workouts.csv` | Every set ever logged, as a CSV file |
 
 Dates are `YYYY-MM-DD` and weights are in kilograms. Use a weight of 0 for bodyweight sets. Exercises are created the first time you use them.
 
