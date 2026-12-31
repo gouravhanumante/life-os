@@ -33,3 +33,15 @@ Each test file creates its own temporary database and removes it afterwards.
 | Method and path | Purpose |
 | --- | --- |
 | `GET /health` | Whether the API and its database are up |
+| `POST /workouts` | Log a workout |
+| `GET /workouts?from=&to=` | The latest 100 workouts, optionally in a date range |
+| `GET /workouts/:id` | One workout |
+| `DELETE /workouts/:id` | Delete a workout |
+
+Dates are `YYYY-MM-DD` and weights are in kilograms. Use a weight of 0 for bodyweight sets. Exercises are created the first time you use them.
+
+```bash
+curl -X POST http://127.0.0.1:3400/workouts \
+  -H 'content-type: application/json' \
+  -d '{"performedOn":"2026-01-05","sets":[{"exercise":"Squat","reps":5,"weightKg":100}]}'
+```

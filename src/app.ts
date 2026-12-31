@@ -1,6 +1,7 @@
 import Fastify, { type FastifyInstance } from "fastify";
 
 import type { Db } from "./db.js";
+import { workoutRoutes } from "./routes/workouts.js";
 
 export function buildApp(db: Db, options: { logger?: boolean } = {}): FastifyInstance {
   const app = Fastify({
@@ -18,6 +19,8 @@ export function buildApp(db: Db, options: { logger?: boolean } = {}): FastifyIns
       return reply.code(503).send({ status: "database unavailable" });
     }
   });
+
+  workoutRoutes(app, db);
 
   return app;
 }
