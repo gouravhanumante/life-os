@@ -19,6 +19,14 @@ The API listens on http://127.0.0.1:3400. Database migrations run at startup.
 
 There is no login, so it only listens on your own machine by default. Don't expose it to the internet.
 
+### Running everything in Docker
+
+This needs only Docker, not Node.js:
+
+```bash
+docker compose --profile app up -d --build --wait
+```
+
 ## Development
 
 ```bash
