@@ -36,6 +36,7 @@ Each test file creates its own temporary database and removes it afterwards.
 | `POST /workouts` | Log a workout |
 | `GET /workouts?from=&to=` | The latest 100 workouts, optionally in a date range |
 | `GET /workouts/:id` | One workout |
+| `PUT /workouts/:id` | Replace a workout, including all of its sets |
 | `DELETE /workouts/:id` | Delete a workout |
 | `GET /progress/personal-bests` | The heaviest set of each exercise |
 | `GET /progress/weekly?from=&to=` | Workouts, sets and volume (reps × weight) per week |

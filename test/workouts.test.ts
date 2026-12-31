@@ -49,6 +49,35 @@ test("workouts are listed newest first within the date range", async () => {
   );
 });
 
+test("editing a workout replaces its date, notes and sets", async () => {
+  const created = await post({ performedOn: "2026-04-01", notes: "Typo", sets: [squat, squat] });
+  const url = created.headers.location as string;
+  const payload = {
+    performedOn: "2026-04-02",
+    sets: [{ exercise: "Deadlift", reps: 3, weightKg: 140 }],
+  };
+  const updated = await context.app.inject({ method: "PUT", url, payload });
+
+  assert.equal(updated.statusCode, 200);
+  assert.deepEqual(updated.json(), { id: created.json().id, notes: null, ...payload });
+  assert.deepEqual((await context.app.inject(url)).json(), updated.json());
+});
+
+test("a rejected edit leaves the workout as it was", async () => {
+  const created = await post({ performedOn: "2026-04-03", sets: [squat] });
+  const url = created.headers.location as string;
+  const payload = { performedOn: "2026-04-04", sets: [] };
+
+  assert.equal((await context.app.inject({ method: "PUT", url, payload })).statusCode, 400);
+  assert.deepEqual((await context.app.inject(url)).json(), created.json());
+});
+
+test("editing a workout that does not exist returns 404", async () => {
+  const payload = { performedOn: "2026-04-01", sets: [squat] };
+  const response = await context.app.inject({ method: "PUT", url: "/workouts/999999", payload });
+  assert.equal(response.statusCode, 404);
+});
+
 test("a deleted workout is gone", async () => {
   const url = (await post({ performedOn: "2026-02-01", sets: [squat] })).headers
     .location as string;
