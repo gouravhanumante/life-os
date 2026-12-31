@@ -1,14 +1,17 @@
 import { buildApp } from "./app.js";
+import { type Config, readConfig } from "./config.js";
 import { createDb } from "./db.js";
 import { migrate } from "./migrate.js";
 
-const databaseUrl = process.env.DATABASE_URL;
-if (!databaseUrl) {
-  console.error("Missing environment variable DATABASE_URL, see .env.example");
+let config: Config;
+try {
+  config = readConfig(process.env);
+} catch (error) {
+  console.error((error as Error).message);
   process.exit(1);
 }
 
-const db = createDb(databaseUrl);
+const db = createDb(config.databaseUrl);
 const app = buildApp(db, { logger: true });
 app.addHook("onClose", () => db.end());
 
@@ -19,7 +22,4 @@ for (const signal of ["SIGINT", "SIGTERM"] as const) {
 const applied = await migrate(db);
 app.log.info({ applied }, "database is up to date");
 
-await app.listen({
-  host: process.env.HOST ?? "127.0.0.1",
-  port: Number(process.env.PORT ?? 3400),
-});
+await app.listen({ host: config.host, port: config.port });
